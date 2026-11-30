@@ -8,4 +8,5 @@ export interface Stockpile {
     photo?: Blob;
     isSynced: boolean;
     updatedAt: string;
+    revision: number;
 }

@@ -39,6 +39,7 @@ export function RegisterPage(): JSX.Element {
             quantity: Number(data.get('quantity')),
             isSynced: false,
             updatedAt: new Date().toISOString(),
+            revision: 1,
         };
         if(!hasAnyTexts(stockpile.gtin) || !hasAnyTexts(stockpile.expiryDate) || !isNumber(stockpile.quantity)) {
             setMessage('製品番号、期限日、数量を入力してください。');
