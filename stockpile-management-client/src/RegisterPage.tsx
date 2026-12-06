@@ -5,6 +5,7 @@ import { BarcodeFormat, DecodeHintType, NotFoundException } from '@zxing/library
 import type { Stockpile } from './stockpiles/stockpile';
 import { hasAnyTexts, isNumber } from './texts/hasAnyTexts';
 import { db } from './stockpiles/ds';
+import { Link } from 'react-router-dom';
 
 const hints = new Map<DecodeHintType, unknown>([
     [DecodeHintType.POSSIBLE_FORMATS, [
@@ -118,6 +119,9 @@ export function RegisterPage(): JSX.Element {
     
     return (
         <div>
+            <Link to='/' className='h-full w-[18%]'>
+                <div className='header-tab mr-[2%]'>TOPに戻る</div>
+            </Link>
             <h1>Register Page</h1>
             <form onSubmit={handleSubmit}>
                 <div><label>製品名: </label><input name="productName" type="text" /></div>
