@@ -12,7 +12,7 @@ export default defineConfig({
   plugins: [react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.ico', 'app_icon_180.png'],
+      includeAssets: ['favicon.svg', 'app_icon_180.png'],
       manifest: {
         name: 'Stockpile Management',
         short_name: 'Stockpile Management',
