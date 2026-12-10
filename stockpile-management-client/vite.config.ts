@@ -17,8 +17,8 @@ export default defineConfig({
         name: 'Stockpile Management',
         short_name: 'Stockpile Management',
         description: 'Manage your stockpiles',
-        theme_color: '#ffffff',
-        background_color: '#ffffff',
+        theme_color: '#91f7d7',
+        background_color: '#91f7d7',
         display: 'standalone',
         icons: [
           {
