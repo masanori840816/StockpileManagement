@@ -8,7 +8,7 @@ public record Stockpile
 {
     [Key]
     [Column("id")]
-    public long ID { get; init; }
+    public Guid ID { get; init; }
     [Required]
     [Column("name")]
     public required string Name { get; init; }
