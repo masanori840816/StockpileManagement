@@ -17,6 +17,8 @@ export function TopPage(): JSX.Element {
                 {currentStockpiles?.map((stockpile) => (
                     <div key={stockpile.id}>
                         <p>製品名: {stockpile.name}</p>
+                        <p>在庫数: {stockpile.quantity}</p>
+                        <p>期限: {stockpile.expiryDate}</p>
                     </div>
                 ))}
             </div>
