@@ -1,5 +1,10 @@
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using NLog;
 using NLog.Web;
+using StockpileManagement.Api.AppUsers.Entities;
+using StockpileManagement.Api.Data;
 
 
 var logger = LogManager.Setup().LoadConfigurationFromFile("nlog.config").GetCurrentClassLogger();
@@ -11,11 +16,19 @@ try
     builder.Logging.SetMinimumLevel(Microsoft.Extensions.Logging.LogLevel.Debug);
     builder.Host.UseNLog();
     builder.Services.AddControllers();
+    builder.Services.AddDbContext<StockpileManagementContext>(options =>
+        options.UseNpgsql(builder.Configuration.GetConnectionString("StockpileManagement")));
+    builder.Services.AddScoped<IPasswordHasher<ApplicationUser>, PasswordHasher<ApplicationUser>>();
+    builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+        .AddCookie();
+    builder.Services.AddAuthorization();
     var app = builder.Build();
 
     app.UsePathBase("/stockpiles");
     app.UseRouting();
     app.UseStaticFiles();
+    app.UseAuthentication();
+    app.UseAuthorization();
     app.MapControllers();
     app.MapFallback("/api/{**path}", () => Results.NotFound());
     app.MapFallbackToFile("/{*path:nonfile}", "index.html");
