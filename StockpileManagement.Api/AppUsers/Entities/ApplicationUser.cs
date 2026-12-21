@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using Microsoft.AspNetCore.Identity;
 
 namespace StockpileManagement.Api.AppUsers.Entities;
 
@@ -22,4 +23,26 @@ public class ApplicationUser
     [Required]
     [Column("last_update_date")]
     public required DateTime LastUpdateDate { get; set; }
+
+    public static ApplicationUser Create(string userName, string email, string password)
+    {
+        var result = new ApplicationUser
+        {
+            UserName = userName,
+            Email = email,
+            PasswordHash = "",
+            LastUpdateDate = DateTime.UtcNow,
+        };
+        result.PasswordHash = new PasswordHasher<ApplicationUser>()
+            .HashPassword(result, password);
+        return result;
+    }
+     public void Update(string userName, string email, string password)
+    {
+        this.UserName = userName;
+        this.Email = email;
+        this.PasswordHash = new PasswordHasher<ApplicationUser>()
+            .HashPassword(this, password);
+        this.LastUpdateDate = DateTime.Now.ToUniversalTime();
+    }
 }
