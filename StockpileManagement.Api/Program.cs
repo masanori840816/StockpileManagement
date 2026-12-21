@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using NLog;
 using NLog.Web;
 using StockpileManagement.Api.AppUsers.Entities;
+using StockpileManagement.Api.AppUsers.Services;
 using StockpileManagement.Api.Data;
 
 
@@ -19,6 +20,7 @@ try
     builder.Services.AddDbContext<StockpileManagementContext>(options =>
         options.UseNpgsql(builder.Configuration.GetConnectionString("StockpileManagement")));
     builder.Services.AddScoped<IPasswordHasher<ApplicationUser>, PasswordHasher<ApplicationUser>>();
+    builder.Services.AddScoped<IApplicationUserService, ApplicationUserService>();
     builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
         .AddCookie();
     builder.Services.AddAuthorization();
