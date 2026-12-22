@@ -18,13 +18,17 @@ public class StockpileManagementContext(DbContextOptions<StockpileManagementCont
             entity.Property(e => e.Email).HasColumnType("citext").IsRequired();
             entity.HasIndex(e => e.Email).IsUnique();
             entity.Property(e => e.PasswordHash).IsRequired();
+            // TODO: After adding one or more users, 
+            //      delete this default admin user seeding for security reasons.
             entity.HasData(new ApplicationUser
             {
-                ID = 0,
+                // To avoid conflicts with auto-generated IDs
+                ID = -1,
                 UserName = "admin_example",
                 Email = "admin@example.com",
-                PasswordHash = "hashed_password",
-                LastUpdateDate = DateTime.UtcNow,
+                // password: admin_example
+                PasswordHash = "AQAAAAIAAYagAAAAEDE21OGBBVO54eeSK012A4kIZzaTR2nlhLqWSsmJGpuIl7GED+SHbQ7V3A98gCL3Ug==",
+                LastUpdateDate = DateTime.Parse("2024-06-06T00:00:00Z").ToUniversalTime(),
             });
         });
     }
