@@ -14,6 +14,19 @@ namespace StockpileManagement.Api.AppUsers;
 public class AuthController(IApplicationUserService AppUserService) : ControllerBase
 {
     [AllowAnonymous]
+    [HttpGet("session")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    public IActionResult GetSession()
+    {
+        Response.Headers.CacheControl = "no-store";
+        if (User.Identity?.IsAuthenticated is true)
+        {
+            return NoContent();
+        }
+        return Unauthorized();
+    }
+    [AllowAnonymous]
     [HttpPost("login")]
     public async Task<IActionResult> Login([FromBody] LoginRequest request, CancellationToken cancellationToken = default)
     {
