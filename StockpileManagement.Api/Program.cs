@@ -21,8 +21,28 @@ try
         options.UseNpgsql(builder.Configuration.GetConnectionString("StockpileManagement")));
     builder.Services.AddScoped<IPasswordHasher<ApplicationUser>, PasswordHasher<ApplicationUser>>();
     builder.Services.AddScoped<IApplicationUserService, ApplicationUserService>();
+    
+    IConfigurationSection cookieSection = builder.Configuration.GetSection("Authentication:Cookie");
+    int expireDays = cookieSection.GetValue<int>("ExpireDays", 30);
+    bool slidingExpiration = cookieSection.GetValue<bool>("SlidingExpiration", true);
+
     builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
-        .AddCookie();
+        .AddCookie(options =>
+    {
+        options.Cookie.Name = "StockpilesAuthCookie";
+        options.Cookie.HttpOnly = true;
+        options.Cookie.SameSite = SameSiteMode.Lax;
+        options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
+        
+        options.ExpireTimeSpan = TimeSpan.FromDays(expireDays);
+        options.SlidingExpiration = slidingExpiration;
+
+        options.Events.OnRedirectToLogin = context =>
+        {
+            context.Response.StatusCode = StatusCodes.Status401Unauthorized;
+            return Task.CompletedTask;
+        };
+    });
     builder.Services.AddAuthorization();
     var app = builder.Build();
 
