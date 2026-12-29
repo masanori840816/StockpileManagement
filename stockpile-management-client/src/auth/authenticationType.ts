@@ -1,7 +1,9 @@
 
 export type AuthenticationType = {
-    loggedinUser: LoggedinUser|null,
-    login: (email: string, password: string) => Promise<void>,
+    user: LoggedinUser|null,
+    authenticated: boolean,
+    checking: boolean,
+    login: (email: string, password: string) => Promise<boolean>,
     logout: () => Promise<void>,
     check: () => Promise<void>,
 }
