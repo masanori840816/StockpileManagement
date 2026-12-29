@@ -4,8 +4,8 @@ export type AuthenticationType = {
     authenticated: boolean,
     checking: boolean,
     login: (email: string, password: string) => Promise<boolean>,
-    logout: () => Promise<void>,
-    check: () => Promise<void>,
+    logout: () => Promise<boolean>,
+    check: () => Promise<boolean>,
 }
 export type LoggedinUser = {
     id: number,
