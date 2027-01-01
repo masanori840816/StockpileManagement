@@ -49,4 +49,12 @@ public class AuthController(IApplicationUserService AppUserService) : Controller
             });
         return NoContent();
     }
+    [Authorize]
+    [HttpPost("logout")]
+    public async Task<IActionResult> Logout()
+    {
+        Response.Headers.CacheControl = "no-store";
+        await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+        return NoContent();
+    }
 }
