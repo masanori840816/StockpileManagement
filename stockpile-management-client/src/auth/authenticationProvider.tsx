@@ -29,7 +29,7 @@ export const AuthenticationProvider = ({children}: { children: ReactNode }) => {
     const logout = async () => {
         const res = await fetch(`/stockpiles/api/auth/logout`, {
             mode: 'cors',
-            method: 'GET',
+            method: 'POST',
             credentials: 'same-origin',
         });
         if(res.ok) {

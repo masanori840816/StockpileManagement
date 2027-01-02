@@ -55,6 +55,6 @@ public class AuthController(IApplicationUserService AppUserService) : Controller
     {
         Response.Headers.CacheControl = "no-store";
         await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
-        return NoContent();
+        return Ok();
     }
 }
